@@ -1,6 +1,7 @@
-import {configureStore} from "@reduxjs/toolkit"
-import todoreducer from"./todoslice"
+import { configureStore } from "@reduxjs/toolkit";
+import  dataReducer from "./todoslice"
 export const store= configureStore({
-  reducer:{todo:todoreducer},
-
+  reducer:{
+    fetchi:dataReducer
+  }
 })
