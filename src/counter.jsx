@@ -1,21 +1,20 @@
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { fetching } from './thunk';
+import { fetchuser } from './thunk';
 
-
-
-
-function counter() {
-  const dispatch=useDispatch();
-  const {data}=useSelector((state)=>state.fetchi)
+function Counter() {
+    const dispatch=useDispatch();
+    const data=useSelector((state)=>state.fetchi.data)
+    console.log(data);
+    
   return (
     <div>
-      <button onClick={()=>dispatch(fetching())}>fetching</button>
-        <ul>{
-          data.map((d)=><li key={d.id}>{d.title}</li>)
-          }</ul>
+        <button onClick={()=>dispatch(fetchuser())}>fetching</button>
+        <ul>
+            {data.map((d)=>(<li key={d.id}>{d.title}</li>))}
+        </ul>
     </div>
   )
 }
 
-export default counter
+export default Counter

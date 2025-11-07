@@ -1,13 +1,7 @@
-import { fetchError, fetchStart, fetchSuccess } from "./todoslice"
+import { createAsyncThunk } from "@reduxjs/toolkit";
 
-export const fetching=()=> async (dispatch)=>{
-try{
-    dispatch(fetchStart())
+export const fetchuser=createAsyncThunk("fetching/fetch",async()=>{
     const response=await fetch("https://jsonplaceholder.typicode.com/todos")
-    const  data= await response.json()
-    dispatch(fetchSuccess(data))
-}catch(err){
-    dispatch(fetchError(err.message))
-}
-}
-
+    const data=await response.json()
+    return data
+})

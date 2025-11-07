@@ -1,29 +1,26 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { fetchuser } from "./thunk";
 
-const initialState = {
-  data: [],
-  loading: false,
-  error: null,
-};
+export const fetchslice=createSlice({
+    name:"fetch",
+    initialState:{
+        data:[],
+        loading:false,
+        error:""
+    },
+    reducers:{} ,
+    extraReducers:(builder)=>{
+        builder
+        .addCase(fetchuser.pending,(state)=>{
+            state.loading=true
+        })
+        .addCase(fetchuser.fulfilled,(state,action)=>{
+            state.data=action.payload
+        })
+        .addCase(fetchuser.rejected,(state,action)=>{
+            state.error=action.error.message
+        })
+    }
 
-export const dataSlice = createSlice({
-  name: "data",
-  initialState,
-  reducers: {
-    fetchStart: (state) => {
-      state.loading = true;
-      state.error = null;
-    },
-    fetchSuccess: (state, action) => {
-      state.loading = false;
-      state.data = action.payload;
-    },
-    fetchError: (state, action) => {
-      state.loading = false;
-      state.error = action.payload;
-    },
-  },
-});
-
-export const { fetchStart, fetchSuccess, fetchError } = dataSlice.actions;
-export default dataSlice.reducer;
+})
+export default fetchslice.reducer
